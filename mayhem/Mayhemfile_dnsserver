@@ -1,0 +1,11 @@
+project: savantenvs/arduino-pico
+target: dnsserver
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/dnsserver/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_dnsserver
+    libfuzzer: true
+    timeout: 5

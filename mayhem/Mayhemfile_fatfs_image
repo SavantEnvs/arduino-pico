@@ -1,0 +1,13 @@
+project: savantenvs/arduino-pico
+target: fatfs_image
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fatfs_image/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_fatfs_image
+    libfuzzer: true
+    timeout: 5
+    # The largest seed (fat12_small.img) is a 131072-byte disk image; the 8192-byte default would truncate it.
+    max_length: 131072

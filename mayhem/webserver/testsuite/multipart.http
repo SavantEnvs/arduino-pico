@@ -1,0 +1,14 @@
+POST /upload HTTP/1.1
+Content-Type: multipart/form-data; boundary=XyZ
+Content-Length: 155
+
+--XyZ
+Content-Disposition: form-data; name="f"; filename="a.txt"
+Content-Type: text/plain
+
+hello upload
+--XyZ
+Content-Disposition: form-data; name="k"
+
+v
+--XyZ--

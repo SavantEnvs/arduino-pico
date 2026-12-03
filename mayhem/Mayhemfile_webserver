@@ -1,0 +1,11 @@
+project: savantenvs/arduino-pico
+target: webserver
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/webserver/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_webserver
+    libfuzzer: true
+    timeout: 5
